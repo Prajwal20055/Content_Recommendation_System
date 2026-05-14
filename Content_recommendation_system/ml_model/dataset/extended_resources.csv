@@ -1,0 +1,56 @@
+resource_id,title,type,tags,difficulty
+R026,Java Hello World Tutorial,Video,java programming basics beginner,Beginner
+R027,Understanding Java Variables and Data Types,Video,java variables data types,Beginner
+R028,Java Conditional Statements - If Else,Video,java if else conditions,Beginner
+R029,Java Loops - For and While,Video,java loops for while,Beginner
+R030,Java Methods and Functions,Video,java methods functions,Beginner
+R031,Java Arrays and Collections Basics,Video,java arrays collections,Beginner
+R032,Introduction to Object-Oriented Programming in Java,Notes,java oop classes objects,Intermediate
+R033,Java Inheritance and Polymorphism,Video,java inheritance polymorphism,Intermediate
+R034,Java Encapsulation and Access Modifiers,Notes,java encapsulation access modifiers,Intermediate
+R035,Java Interfaces and Abstract Classes,Video,java interfaces abstract classes,Intermediate
+R036,Java Exception Handling and Try-Catch,Notes,java exceptions error handling,Intermediate
+R037,Java Streams and Lambda Expressions,Video,java streams lambda functions,Intermediate
+R038,Advanced Java Concurrency and Threading,Quiz,java threading concurrency advanced,Advanced
+R039,Java Design Patterns - Singleton and Factory,Notes,java design patterns advanced,Advanced
+R040,Java Memory Management and Garbage Collection,Video,java memory gc performance,Advanced
+R041,Building REST APIs with Spring Boot,Notes,java spring rest api,Advanced
+R042,Python Basics - Variables and Data Types,Video,python variables basics,Beginner
+R043,Python String Manipulation,Video,python strings text,Beginner
+R044,Python Lists Tuples and Dictionaries,Video,python data structures lists,Beginner
+R045,Python Conditional Statements,Video,python if else conditions,Beginner
+R046,Python Loops and Iterations,Video,python loops for while,Beginner
+R047,Python Functions and Scope,Video,python functions scope,Beginner
+R048,Python File I/O and Exception Handling,Notes,python files io exceptions,Intermediate
+R049,Python Object-Oriented Programming Basics,Video,python oop classes,Intermediate
+R050,Python Decorators and Generators,Video,python decorators generators,Intermediate
+R051,Python Regular Expressions,Notes,python regex pattern matching,Intermediate
+R052,Python List Comprehensions and Functional Programming,Video,python comprehension functional,Intermediate
+R053,Advanced Python Metaclasses and Descriptors,Notes,python metaclasses descriptors,Advanced
+R054,Python Performance Optimization and Profiling,Quiz,python optimization performance,Advanced
+R055,Building Web Applications with Flask,Notes,python flask web development,Advanced
+R056,Data Processing with Pandas and NumPy,Video,python pandas numpy data,Advanced
+R057,Machine Learning with Scikit-Learn,Notes,python scikit machine learning,Advanced
+R058,Introduction to Computer Networks OSI Model,Video,networking cn osi model basics,Beginner
+R059,Network Topologies and Types,Video,networking cn topologies,Beginner
+R060,IP Addressing and Subnetting Basics,Video,networking ip subnetting,Beginner
+R061,Introduction to TCP/IP Protocol Suite,Notes,networking cn tcp ip protocols,Intermediate
+R062,DNS and Domain Name System,Video,networking cn dns names,Intermediate
+R063,DHCP and IP Configuration,Notes,networking cn dhcp configuration,Intermediate
+R064,HTTP and HTTPS Protocols,Video,networking cn http web,Intermediate
+R065,Email Protocols SMTP POP3 IMAP,Notes,networking cn email protocols,Intermediate
+R066,Network Routing and Routers,Video,networking cn routing routers,Intermediate
+R067,Network Switching and VLANs,Notes,networking cn switching vlans,Intermediate
+R068,Network Security Firewalls and VPN,Video,networking cn security firewall vpn,Advanced
+R069,Wireless Networking and WiFi Security,Notes,networking cn wireless wifi security,Advanced
+R070,Advanced Routing Protocols BGP OSPF,Quiz,networking cn routing protocols advanced,Advanced
+R071,Network Troubleshooting and Diagnostics,Notes,networking cn troubleshooting tools,Advanced
+R072,Cloud Networking and Software Defined Networking,Video,networking cn cloud sdn,Advanced
+R073,Java Spring Framework Complete Guide,Video,java spring framework,Intermediate
+R074,Microservices Architecture with Java,Notes,java microservices architecture,Advanced
+R075,Java Unit Testing with JUnit and Mockito,Video,java testing junit mockito,Intermediate
+R076,Python Django Web Framework Tutorial,Video,python django web,Intermediate
+R077,Python Async Programming and Concurrency,Notes,python async await concurrency,Advanced
+R078,Containerization with Docker and Python,Video,python docker containers,Advanced
+R079,Network Load Balancing and Clustering,Notes,networking cn load balancing,Advanced
+R080,IPv6 and Modern Internet Protocols,Video,networking cn ipv6 modern,Intermediate
