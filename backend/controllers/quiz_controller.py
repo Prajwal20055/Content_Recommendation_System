@@ -38,6 +38,13 @@ def create_quiz():
 def submit_quiz(quiz_id):
     data = request.get_json()
     user_id = data.get("user_id")
+    
+    # Fallback to Authorization header if not in payload
+    if not user_id:
+        auth = request.headers.get("Authorization", "")
+        if auth.startswith("Bearer mock-jwt-token-"):
+            user_id = auth.replace("Bearer mock-jwt-token-", "")
+            
     if not user_id:
         return jsonify({"error": "User ID is required"}), 400
 
@@ -88,10 +95,13 @@ def get_quiz_status_by_course(category):
     if not user_id:
         return jsonify({"error": "Unauthorized"}), 401
 
-    attempt = mongo.db.quiz_attempts.find_one({
-        "user_id": user_id,
-        "topic": category.lower()
-    })
+    attempt = mongo.db.quiz_attempts.find_one(
+        {
+            "user_id": user_id,
+            "topic": category.lower()
+        },
+        sort=[("created_at", -1)]
+    )
 
     if attempt:
         return jsonify({

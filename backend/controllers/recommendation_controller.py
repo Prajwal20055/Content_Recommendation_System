@@ -101,11 +101,29 @@ def search_learning_resources(user_id=None):
         return jsonify({"error": "User not found"}), 404
 
     if not difficulty:
-        avg_score = get_user_average_score(user_id or str(user.get("_id")))
-        difficulty = map_score_to_difficulty(avg_score) if avg_score is not None else "Intermediate"
-
-    query = build_learning_resource_query(search_term, difficulty, content_type, subject)
-    resources = list(mongo.db.learning_resources.find(query).limit(30))
+        # Dynamically filter resources based on the user's specific difficulty level per subject
+        attempts = list(mongo.db.quiz_attempts.find({"user_id": str(user.get("_id"))}).sort("created_at", -1))
+        diff_map = {}
+        for att in attempts:
+            topic = att.get("topic", "").lower()
+            if topic and topic not in diff_map:
+                diff_map[topic] = map_score_to_difficulty(att.get("score", 50))
+                
+        # Fetch raw resources matching the other criteria (search, type, subject)
+        query = build_learning_resource_query(search_term, None, content_type, subject)
+        raw_resources = list(mongo.db.learning_resources.find(query).limit(150))
+        
+        resources = []
+        for r in raw_resources:
+            cat = r.get("category", "").lower()
+            allowed_diff = diff_map.get(cat, "Intermediate").lower()
+            if r.get("difficulty", "").lower() == allowed_diff:
+                resources.append(r)
+                
+        resources = resources[:30]
+    else:
+        query = build_learning_resource_query(search_term, difficulty, content_type, subject)
+        resources = list(mongo.db.learning_resources.find(query).limit(30))
 
     if not resources and search_term:
         fallback_query = build_learning_resource_query(search_term, None, content_type, subject)
@@ -113,20 +131,9 @@ def search_learning_resources(user_id=None):
 
     return jsonify(serialize_docs(resources)), 200
 
-
 def get_recommendations(user_id):
-    if (
-        request.args.get("search")
-        or request.args.get("q")
-        or request.args.get("query")
-        or request.args.get("subject")
-        or request.args.get("difficulty")
-        or request.args.get("type")
-    ):
-        return search_learning_resources(user_id=user_id)
-
-    recs = list(mongo.db.recommendations.find({"user_id": user_id}))
-    return jsonify(serialize_docs(recs)), 200
+    # Always use the dynamic, subject-specific adaptive search logic
+    return search_learning_resources(user_id=user_id)
 
 
 def generate_recommendations(user_id):

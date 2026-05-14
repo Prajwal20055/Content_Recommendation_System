@@ -1,7 +1,7 @@
 // ============================================
 // Sidebar Component – QuizIQ (Hover to expand)
 // ============================================
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
 import {
   FiGrid, FiStar, FiBookOpen, FiUser, FiLogOut,
@@ -9,6 +9,7 @@ import {
 import useAuth from '../../hooks/useAuth';
 import { getInitials } from '../../utils/helperFunctions';
 import { ROUTES } from '../../utils/constants';
+import recommendationService from '../../services/recommendationService';
 
 const COLLAPSED_W = 72;
 const EXPANDED_W  = 240;
@@ -24,6 +25,23 @@ const Sidebar = ({ open }) => {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
   const [hovered, setHovered] = useState(false);
+  const [streak, setStreak] = useState(user?.streak || 0);
+
+  useEffect(() => {
+    const fetchStreak = async () => {
+      try {
+        const data = await recommendationService.getContributions();
+        if (data && data.streak !== undefined) {
+          setStreak(data.streak);
+        }
+      } catch (err) {
+        console.error("Failed to fetch streak", err);
+      }
+    };
+    if (user) {
+      fetchStreak();
+    }
+  }, [user]);
 
   const expanded = hovered;
   const width = expanded ? EXPANDED_W : COLLAPSED_W;
@@ -177,7 +195,7 @@ const Sidebar = ({ open }) => {
           transition: 'opacity 0.25s ease 0.1s, max-height 0.3s ease',
           overflow: 'hidden',
         }}>
-          {user?.streak || 0} Day Streak
+          {streak} Day Streak
           <div style={{ fontSize: '0.7rem', color: 'var(--color-text-muted)', marginTop: '4px', fontWeight: 400 }}>
             Keep learning daily!
           </div>

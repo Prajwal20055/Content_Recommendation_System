@@ -102,7 +102,7 @@
 .rec-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-  gap: var(--space-lg);
+  gap: var(--space-xl) var(--space-lg);
 }
 
 .rec-card {

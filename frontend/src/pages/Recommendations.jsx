@@ -2,7 +2,7 @@
 // Recommendations Page – QuizIQ
 // ============================================
 import { useState, useMemo, useEffect } from 'react';
-import { useParams, useSearchParams, Link } from 'react-router-dom';
+import { useParams, useSearchParams, Link, useNavigate } from 'react-router-dom';
 import { FiStar, FiExternalLink, FiArrowLeft } from 'react-icons/fi';
 import RecommendationFilter from '../components/recommendations/RecommendationFilter';
 import RecommendationList   from '../components/recommendations/RecommendationList';
@@ -20,6 +20,7 @@ const DIFFICULTY_COLORS = {
 const Recommendations = () => {
   const { category } = useParams();
   const [searchParams] = useSearchParams();
+  const navigate = useNavigate();
   const score = searchParams.get('score');
 
   const [filters, setFilters] = useState({ 
@@ -64,7 +65,18 @@ const Recommendations = () => {
         } else {
           // General recommendations
           const data = await recommendationService.getRecommendations();
-          mappedItems = data || [];
+          mappedItems = (data || []).map((r, i) => ({
+            id: r._id || r.resource_id || `res-${i}`,
+            title: r.title,
+            description: r.description || r.title,
+            type: (r.type || 'notes').toLowerCase(),
+            difficulty: (r.difficulty || '').toLowerCase(),
+            tags: r.tags || '',
+            subject: r.category || r.subject || 'General',
+            url: r.url || '#',
+            rating: '4.5',
+            matchScore: r.matchScore || 85,
+          }));
         }
 
         // Fetch user tracked resources to inject status
@@ -225,7 +237,11 @@ const Recommendations = () => {
         </div>
       )}
 
-      <RecommendationFilter filters={filters} onChange={handleFilterChange} />
+      <RecommendationFilter 
+        filters={filters} 
+        onChange={handleFilterChange} 
+        hideSubjectAndLevel={!!category}
+      />
 
       {/* Result count */}
       <div style={{
@@ -246,7 +262,7 @@ const Recommendations = () => {
       {/* Level Navigation Buttons */}
       {category && !loading && courseData && (
         <div style={{
-          marginTop: '32px',
+          marginTop: '56px',
           padding: '24px',
           borderTop: '1px solid var(--color-border)',
           display: 'flex',
@@ -269,9 +285,10 @@ const Recommendations = () => {
               className={`btn ${items.length > 0 && items.every(item => item.status === 'completed') ? 'btn-primary' : 'btn-outline'}`}
               onClick={() => {
                 if (items.length > 0 && items.every(item => item.status === 'completed')) {
-                  setManualDifficulty(courseData.difficulty === 'Beginner' ? 'Intermediate' : 'Advanced');
+                  // Navigate to the quiz for a level-up assessment
+                  navigate(`/quiz/course/${encodeURIComponent(category)}?levelUp=true`);
                 } else {
-                  alert("Please complete all resources in this level before moving to the next level!");
+                  alert("Please complete all resources in this level before taking the level-up assessment!");
                 }
               }}
               style={{ 
@@ -281,7 +298,7 @@ const Recommendations = () => {
                 opacity: items.length > 0 && items.every(item => item.status === 'completed') ? 1 : 0.5
               }}
             >
-              Next Level ({courseData.difficulty === 'Beginner' ? 'Intermediate' : 'Advanced'}) ➡️
+              Take Level-Up Quiz 🏆
             </button>
           )}
         </div>

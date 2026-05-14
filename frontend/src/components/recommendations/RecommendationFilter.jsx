@@ -12,7 +12,7 @@ const TABS = [
   { value: CONTENT_TYPES.QUIZ,  label: '🧪 Quizzes' },
 ];
 
-const RecommendationFilter = ({ filters, onChange }) => {
+const RecommendationFilter = ({ filters, onChange, hideSubjectAndLevel = false }) => {
   const handleSearch = (e) => onChange({ search: e.target.value });
   const handleType   = (type) => onChange({ type });
   const handleDiff   = (e) => onChange({ difficulty: e.target.value });
@@ -49,33 +49,23 @@ const RecommendationFilter = ({ filters, onChange }) => {
         ))}
       </div>
 
-      {/* Difficulty */}
-      <select
-        id="filter-difficulty"
-        className="rec-filter-select"
-        value={filters.difficulty || ''}
-        onChange={handleDiff}
-        aria-label="Filter by difficulty"
-      >
-        <option value="">All Levels</option>
-        {Object.values(DIFFICULTY_LEVELS).map((d) => (
-          <option key={d} value={d}>{capitalize(d)}</option>
-        ))}
-      </select>
+      {/* Difficulty - removed entirely per user request */}
 
-      {/* Subject */}
-      <select
-        id="filter-subject"
-        className="rec-filter-select"
-        value={filters.subject || ''}
-        onChange={handleSubj}
-        aria-label="Filter by subject"
-      >
-        <option value="">All Subjects</option>
-        {SUBJECTS.map((s) => (
-          <option key={s} value={s}>{s}</option>
-        ))}
-      </select>
+      {/* Subject - only show if not on a specific course page */}
+      {!hideSubjectAndLevel && (
+        <select
+          id="filter-subject"
+          className="rec-filter-select"
+          value={filters.subject || ''}
+          onChange={handleSubj}
+          aria-label="Filter by subject"
+        >
+          <option value="">All Subjects</option>
+          {SUBJECTS.map((s) => (
+            <option key={s} value={s}>{s}</option>
+          ))}
+        </select>
+      )}
 
       {/* Status */}
       <select

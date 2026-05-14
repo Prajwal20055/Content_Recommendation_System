@@ -52,16 +52,10 @@ export const SCORE_GRADES = [
 ];
 
 export const SUBJECTS = [
-  'Mathematics',
-  'Physics',
-  'Chemistry',
-  'Biology',
-  'Computer Science',
-  'History',
-  'Geography',
-  'English',
-  'Economics',
-  'Psychology',
+  'Java',
+  'Python',
+  'Computer Networks',
+  'Electronics'
 ];
 
 export const LOCAL_STORAGE_KEYS = {

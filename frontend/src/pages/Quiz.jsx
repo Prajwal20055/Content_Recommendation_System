@@ -2,7 +2,7 @@
 // Quiz Page – QuizIQ (List + Active quiz)
 // ============================================
 import { useState, useEffect, useCallback } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
+import { useParams, useNavigate, useLocation } from 'react-router-dom';
 import { FiFilter } from 'react-icons/fi';
 import QuizCard     from '../components/quiz/QuizCard';
 import QuizQuestion from '../components/quiz/QuizQuestion';
@@ -158,6 +158,7 @@ const ActiveQuizView = ({ quiz, onFinish }) => {
 const Quiz = () => {
   const { id, category }     = useParams();
   const navigate             = useNavigate();
+  const location             = useLocation();
   const { user }             = useAuth();
   const [quizzes, setQuizzes] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -172,11 +173,14 @@ const Quiz = () => {
           // Course quiz flow
           setIsCourseQuiz(true);
           
+          const searchParams = new URLSearchParams(location.search);
+          const isLevelUp = searchParams.get('levelUp') === 'true';
+          
           // 1. Check if user already took this quiz
           try {
             const statusData = await recommendationService.getCourseQuizStatus(category);
-            if (statusData && statusData.taken) {
-              // Redirect directly to recommendations if already taken
+            // If they already took it and are NOT doing a level-up assessment, redirect.
+            if (statusData && statusData.taken && !isLevelUp) {
               navigate(`/recommendations/course/${encodeURIComponent(category)}?score=${statusData.score}`);
               return;
             }
